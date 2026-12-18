@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Belong СТАРТ — адаптация в СеверБанке</title>
+<meta name="theme-color" content="#251b66">
+<style>
+:root{--g:#5b5fe0;--g2:#4a47c4;--gd:#251b66;--gl:#ecebfd;--gx:#f5f4ff;--a:#ffb955;--al:#fff1d9;--p:#cbbcff;--pl:#efeaff;--bl:#dde6ff;--ink:#1c1840;--mut:#6e6a92;--line:#e4e2f5;--bg:#f1f0fc;--r:18px;--red:#d9382f}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{line-height:1.2;letter-spacing:-.01em}
+h1{font-size:30px}h2{font-size:22px}h3{font-size:17px}
+.mut{color:var(--mut)}.small{font-size:13px}
+.btn{border:0;border-radius:12px;padding:11px 20px;font-weight:600;cursor:pointer;background:var(--g);color:#fff;transition:.15s;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14.5px}
+.btn:hover{background:var(--g2);transform:translateY(-1px)}
+.btn.sec{background:#fff;color:var(--ink);border:1.5px solid var(--line)}.btn.sec:hover{background:var(--gx)}
+.btn.dark{background:var(--gd)}.btn.amber{background:var(--a);color:#3b2600}
+.btn.sm{padding:7px 14px;font-size:13px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn.full{width:100%;justify-content:center}
+input[type=text],input[type=password],input[type=email],input[type=date],select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;outline:none;transition:.15s}
+input:focus,select:focus,textarea:focus{border-color:var(--g);box-shadow:0 0 0 4px #5b5fe022}
+textarea{min-height:110px;resize:vertical}
+label.f{display:block;font-weight:600;font-size:13px;margin:0 0 6px}
+.fld{margin-bottom:14px}
+/* login */
+.login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;gap:0}
+.login .left{background:linear-gradient(160deg,#1d1650,#3b2f9e 55%,#6d5ce8);color:#fff;padding:56px 64px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+
+.login .left:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 85% 12%,#a08df266 0,transparent 42%),radial-gradient(circle at 10% 95%,#5b8cf055 0,transparent 45%),radial-gradient(circle at 70% 80%,#c9b8ff33 0,transparent 40%)}
+.login .left:after{content:'';display:block;position:absolute;width:420px;height:420px;border-radius:50%;right:-140px;bottom:-160px;background:linear-gradient(135deg,#ffffff22,#ffffff05);border:1px solid #ffffff22}
+.login .left>*{position:relative;z-index:1}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo i{width:36px;height:36px;border-radius:10px;background:#fff;display:grid;place-items:center;color:#251b66;font-style:normal;font-weight:800}
+.badge{display:inline-block;background:#ffffff26;border-radius:999px;padding:5px 14px;font-weight:700;letter-spacing:.12em;font-size:12px;margin:26px 0 14px}
+.login h1{font-size:44px;max-width:520px}
+.login .left p{max-width:460px;opacity:.92;margin-top:16px;font-size:17px}
+.login .right{display:grid;place-items:center;padding:32px;background:var(--pl)}
+.card{background:#fff;border-radius:var(--r);padding:26px;box-shadow:0 8px 30px #10201a0d}
+.lcard{width:100%;max-width:430px;padding:36px}
+.err{background:#fdecea;color:var(--red);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+.demo{margin-top:18px;background:var(--gx);border-radius:14px;padding:12px 14px;font-size:12.5px;color:var(--mut)}
+.demo b{color:var(--ink)}.demo code{background:#fff;padding:1px 6px;border-radius:6px;cursor:pointer}
+/* shell */
+.shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.side{background:var(--gd);color:#fff;padding:24px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.side .logo{padding:0 8px 28px}.side .logo small{display:block;font-size:11px;letter-spacing:.2em;opacity:.7;font-weight:600}
+.nav{display:flex;flex-direction:column;gap:6px}
+.nav button{background:none;border:0;color:#cfc9f2;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;cursor:pointer;text-align:left;font-weight:600}
+.nav button:hover{background:#ffffff14}
+.nav button.on{background:#6d5ce8;color:#fff}
+.nav svg,.ic{width:20px;height:20px;flex:none}
+.user{margin-top:auto;border-top:1px solid #ffffff22;padding-top:16px}
+.user .nm{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.user b{display:block;font-size:14px}.user span{font-size:12px;opacity:.7}
+.user .btn{background:#ffffff1c;width:100%;justify-content:center}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--a),#ff8a5b);color:#3b2600;display:grid;place-items:center;font-weight:800;flex:none}
+.av.lg{width:110px;height:110px;font-size:38px}
+.main{padding:32px 40px 48px;max-width:1280px;width:100%}
+.top{display:none}
+.hero{background:linear-gradient(110deg,#a8b7f7,#a08df2);color:#fff;border-radius:18px;padding:30px 34px;position:relative;overflow:hidden;margin-bottom:22px}
+.hero:before{content:'';position:absolute;right:34px;top:50%;transform:translateY(-50%);width:220px;height:130px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20200%20120%27%3E%3Crect%20x%3D%2720%27%20y%3D%2780%27%20width%3D%2724%27%20height%3D%2736%27%20rx%3D%274%27%20fill%3D%27%234d44cf%27/%3E%3Crect%20x%3D%2756%27%20y%3D%2762%27%20width%3D%2724%27%20height%3D%2754%27%20rx%3D%274%27%20fill%3D%27%234d44cf%27/%3E%3Crect%20x%3D%2792%27%20y%3D%2740%27%20width%3D%2724%27%20height%3D%2776%27%20rx%3D%274%27%20fill%3D%27%234d44cf%27/%3E%3Cpath%20d%3D%27M10%2070L60%2045L100%2052L170%2014%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3Cpath%20d%3D%27M158%2012L172%2010L170%2026%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") no-repeat center/contain}
+.hero>*{position:relative;z-index:1;max-width:620px}.hero p{margin-top:8px;opacity:.95}
+.cols{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:22px}
+.card h3{margin-bottom:12px}
+.big{font-size:56px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.bar{height:10px;background:var(--gl);border-radius:99px;overflow:hidden;margin:14px 0 10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),#a08df2);border-radius:99px}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.task{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:18px;background:var(--gx);margin-bottom:10px;flex-wrap:wrap}
+.task:last-child{margin-bottom:0}.task b{display:block}
+.chip{display:inline-block;padding:3px 12px;border-radius:999px;font-size:12px;font-weight:700;background:var(--gl);color:var(--g2);white-space:nowrap}
+.chip.a{background:var(--al);color:#9a5b00}.chip.p{background:var(--pl);color:#5b45c7}.chip.n{background:#eef1ef;color:var(--mut)}.chip.r{background:#fdecea;color:var(--red)}
+.pastel{background:var(--al)}.pastel2{background:var(--pl)}.pastel3{background:var(--bl)}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.quick button{border:0;border-radius:20px;padding:18px;text-align:left;font-weight:700;cursor:pointer;background:var(--pl);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.quick button:nth-child(2){background:var(--al)}.quick button:nth-child(3){background:var(--bl)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.metric{border-radius:22px;padding:20px}.metric b{font-size:34px;display:block;letter-spacing:-.02em}.metric span{font-size:13px;color:#3b4d44;font-weight:600}
+.metric:nth-child(1){background:var(--gl)}.metric:nth-child(2){background:var(--al)}.metric:nth-child(3){background:var(--pl)}.metric:nth-child(4){background:var(--bl)}
+.tbw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);padding:10px 12px;border-bottom:1.5px solid var(--line)}
+td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--gx)}
+.mini{height:6px;background:var(--gl);border-radius:9px;width:90px;display:inline-block;vertical-align:middle;margin-right:8px;overflow:hidden}.mini i{display:block;height:100%;background:var(--g)}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.tools input{flex:1;min-width:200px}.tools select{width:auto;min-width:160px}
+.pg{margin-bottom:22px}.pg p{color:var(--mut);margin-top:6px}
+.bc{font-size:13px;color:var(--mut);margin-bottom:14px}.bc a{color:var(--g2);cursor:pointer;font-weight:600}
+.day{background:#fff;border-radius:22px;margin-bottom:12px;border:2px solid transparent;box-shadow:0 4px 18px #10201a08;overflow:hidden}
+.day.cur{border-color:#6bb6ff}.day.fut{opacity:.8}
+.day>.hd{display:flex;gap:14px;align-items:center;padding:16px 20px;cursor:pointer}
+.day .num{width:44px;height:44px;border-radius:14px;background:var(--gl);display:grid;place-items:center;font-weight:800;color:var(--g2);flex:none}
+.day.cur .num{background:var(--bl);color:#1a5fb4}.day.fut .num{background:#eef1ef;color:var(--mut)}
+.day .hd .t{flex:1}.day .bd{padding:4px 20px 20px}
+.sum{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.read h1{font-size:28px;margin-bottom:12px}.read h3{margin:22px 0 6px;color:var(--g2)}.read p{font-size:16px;max-width:720px;white-space:pre-line}
+.opts{display:flex;flex-direction:column;gap:10px;margin:22px 0}
+.opt{border:2px solid var(--line);border-radius:16px;padding:14px 18px;background:#fff;text-align:left;cursor:pointer;font-weight:600}
+.opt:hover{border-color:#b3a9f2}.opt.on{border-color:var(--g);background:var(--gl)}
+.center{max-width:640px;margin:0 auto}
+.chat{display:flex;flex-direction:column;height:calc(100vh - 80px);min-height:480px}
+.msgs{flex:1;overflow-y:auto;padding:6px 2px 14px;display:flex;flex-direction:column;gap:12px}
+.bub{max-width:78%;padding:12px 16px;border-radius:20px;white-space:pre-wrap}
+.bub.bot{background:#fff;border-bottom-left-radius:6px;box-shadow:0 3px 14px #10201a0a}
+.bub.me{background:var(--g);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.bub.men{background:var(--al);border-bottom-left-radius:6px}
+.src{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--mut)}
+.src a{color:var(--g2);font-weight:700;cursor:pointer}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:13.5px}.chips button:hover{border-color:var(--g);background:var(--gx)}
+.inp{display:flex;gap:10px;padding-top:12px}
+.profile{max-width:680px;margin:0 auto;display:flex;gap:30px;align-items:center}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:10px 16px}.kv dt{color:var(--mut);font-size:13px}.kv dd{margin:0;font-weight:600}
+.modalbg{position:fixed;inset:0;background:#1a1245aa;display:grid;place-items:center;z-index:50;padding:16px;backdrop-filter:blur(3px)}
+.modal{background:#fff;border-radius:26px;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:28px}
+.modal .mh{display:flex;justify-content:space-between;align-items:start;margin-bottom:16px;gap:10px}
+.modal .x{border:0;background:var(--bg);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:18px}
+.modal .ft{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--gd);color:#fff;padding:13px 22px;border-radius:999px;z-index:99;box-shadow:0 10px 30px #0004;font-weight:600;max-width:90vw;text-align:center}
+.act{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.act:last-child{border:0}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--g);margin-top:7px;flex:none}
+.pe{display:flex;gap:8px;align-items:center;margin:8px 0}.pe input{flex:1}
+.pe .xx{border:0;background:#fdecea;color:var(--red);width:34px;height:34px;border-radius:50%;cursor:pointer;flex:none}
+.thread{display:flex;flex-direction:column;gap:10px;max-height:340px;overflow-y:auto;padding:4px 2px 12px}.res{text-align:center}.res .big{color:var(--g)}
+@media (max-width:980px){
+ .login{grid-template-columns:1fr}.login .left{padding:32px 26px 44px;min-height:340px}.login h1{font-size:30px}
+ .shell{grid-template-columns:1fr}
+ .side{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));top:auto;height:auto;border-radius:999px;padding:8px;z-index:40;flex-direction:row;box-shadow:0 10px 30px #0004}
+ .side .logo,.side .user{display:none}
+ .nav{flex-direction:row;width:100%;justify-content:space-around}
+ .nav button{flex:1;flex-direction:column;gap:2px;font-size:10.5px;padding:8px 4px;justify-content:center;align-items:center;text-align:center;border-radius:999px;min-width:0}
+ .nav button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ .top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#fff;position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line)}
+ .top .logo{font-size:17px}.top .logo i{width:30px;height:30px}
+ .top .btn{padding:7px 14px;font-size:13px}
+ .main{padding:18px 16px 120px}
+ h1{font-size:24px}.hero{padding:22px;border-radius:18px}.hero:before{width:120px;height:72px;right:8px;top:auto;bottom:8px;transform:none;opacity:.55}
+ .cols{grid-template-columns:1fr}
+ .metrics{grid-template-columns:1fr 1fr;gap:12px}.metric b{font-size:28px}
+ .quick{grid-template-columns:1fr}
+ .chat{height:calc(100vh - 230px);min-height:380px}.bub{max-width:90%}
+ .profile{flex-direction:column;text-align:center}.kv{grid-template-columns:1fr;text-align:left}.kv dd{margin-bottom:6px}
+ .g2{grid-template-columns:1fr}
+ .big{font-size:46px}
+ table.rs thead{display:none}
+ table.rs,table.rs tbody,table.rs tr,table.rs td{display:block;width:100%}
+ table.rs tr{border:1px solid var(--line);border-radius:18px;padding:10px 14px;margin-bottom:10px;background:#fff}
+ table.rs td{border:0;padding:5px 0;display:flex;justify-content:space-between;gap:12px;text-align:right}
+ table.rs td:before{content:attr(data-l);color:var(--mut);font-size:12px;text-align:left;flex:none}
+ table.rs tr.click:hover td{background:none}
+ .toast{bottom:100px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+<script>
+const LS='belong_start_v3';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const fmt=iso=>{if(!iso)return'';const [y,m,d]=iso.split('-');return d+'.'+m+'.'+y};
+const nowL=()=>{const d=new Date();return 'Сегодня, '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const dateL=()=>{const d=new Date();return d.getDate()+' '+['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'][d.getMonth()]+', '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const ini=n=>n.split(' ').map(x=>x[0]).slice(0,2).join('');
+const uid=()=>'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+const IC={
+ home:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+ plan:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9l2 2 3-4M8 16h8"/></svg>',
+ bot:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+ user:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',
+ users:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c.7-3.4 3.4-5 7-5s6.3 1.6 7 5M16 4.5a3.5 3.5 0 0 1 0 7M22 20c-.4-2.4-1.8-3.8-4-4.5"/></svg>',
+ book:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h6"/></svg>'
+};
+
+/* ---------- seed data ---------- */
+const gen=(t)=>({intro:'Материал «'+t+'» подготовлен HR-службой СеверБанка для вашего первого рабочего периода.',sections:[{h:'Главное',p:'Внимательно изучите материал. Если что-то останется непонятным, задайте вопрос помощнику или напишите наставнику.'},{h:'Что дальше',p:'После изучения отметьте материал как изученный, чтобы перейти к следующим заданиям программы.'}]});
+const T=(id,title,min,content)=>({id,title,type:'material',min,content:content||gen(title)});
+const rulesC={intro:'Внутренний трудовой распорядок определяет основные правила организации рабочего времени, взаимодействия сотрудников и соблюдения трудовой дисциплины в СеверБанке.',sections:[{h:'Рабочее время',p:'Стандартный рабочий день: с 09:00 до 18:00. Перерыв на обед: с 13:00 до 14:00. Если вы задерживаетесь или не можете выйти на работу, заранее предупредите руководителя.'},{h:'Коммуникация',p:'Для рабочих вопросов используйте корпоративную почту и внутренний чат. Договорённости, влияющие на сроки и результат задачи, фиксируйте письменно.'},{h:'К кому обращаться',p:'По вопросам графика и документов — к HR-специалисту Марии Волковой. По рабочим задачам — к руководителю или наставнику.'}]};
+const secC={intro:'Каждый сотрудник отвечает за сохранность корпоративной информации и доступов к рабочим системам.',sections:[{h:'Основные правила',p:'Не сообщайте пароль другим сотрудникам. Не открывайте подозрительные ссылки и вложения. Не передавайте внутренние документы третьим лицам. Блокируйте компьютер, если отходите от рабочего места.'},{h:'Если возникла подозрительная ситуация',p:'Не отвечайте на подозрительное письмо и не переходите по ссылкам. Сообщите о ситуации в IT-службу: support@severbank.ru.'}]};
+const testQ=[
+ {q:'Во сколько начинается стандартный рабочий день?',o:['08:00','09:00','10:00'],c:1},
+ {q:'Кому нужно сообщить о невозможности выйти на работу?',o:['Коллеге','Руководителю','Клиенту'],c:1},
+ {q:'Где следует фиксировать важные рабочие договорённости?',o:['В личных заметках','Письменно в корпоративных каналах','Нигде'],c:1},
+ {q:'Можно ли передавать свой пароль коллеге?',o:['Да','Только руководителю','Нет'],c:2},
+ {q:'Куда сообщить о подозрительном письме?',o:['В IT-службу','В социальные сети','Никому'],c:0}];
+
+const bl=(a)=>a.map(x=>"• "+x).join("\n");
+const LC1={intro:"Права и обязанности работника закреплены в статье 21 Трудового кодекса РФ. Это краткий справочный пересказ; полный актуальный текст кодекса доступен в справочных правовых системах.",sections:[{h:"Работник имеет право на",p:bl(["заключение, изменение и расторжение трудового договора в порядке, установленном кодексом","предоставление работы, обусловленной трудовым договором","рабочее место, соответствующее требованиям охраны труда","своевременную и в полном объёме выплату заработной платы в соответствии с квалификацией, сложностью, количеством и качеством работы","отдых: нормальную продолжительность рабочего времени, выходные и праздничные дни, оплачиваемые ежегодные отпуска","полную достоверную информацию об условиях труда и требованиях охраны труда","обязательное социальное страхование","защиту своих трудовых прав и свобод, в том числе в суде"])},{h:"Работник обязан",p:bl(["добросовестно исполнять трудовые обязанности, возложенные трудовым договором","соблюдать правила внутреннего трудового распорядка и трудовую дисциплину","выполнять установленные нормы труда","соблюдать требования по охране труда и безопасности труда","бережно относиться к имуществу работодателя и других работников","незамедлительно сообщать работодателю или руководителю о ситуации, угрожающей жизни и здоровью людей или сохранности имущества"])},{h:"На практике",p:"В СеверБанке эти требования дополняются локальными актами: правилами внутреннего трудового распорядка и правилами информационной безопасности. Если вы в чём-то не уверены, спросите наставника."}]};
+const LC2={intro:"Права и обязанности работодателя закреплены в статье 22 Трудового кодекса РФ. Это краткий справочный пересказ основных положений.",sections:[{h:"Работодатель имеет право",p:bl(["заключать, изменять и расторгать трудовые договоры в порядке, установленном кодексом","вести коллективные переговоры и заключать коллективные договоры","поощрять работников за добросовестный эффективный труд","требовать от работников исполнения трудовых обязанностей, бережного отношения к имуществу и соблюдения правил внутреннего трудового распорядка","привлекать работников к дисциплинарной и материальной ответственности в порядке, установленном кодексом"])},{h:"Работодатель обязан",p:bl(["соблюдать трудовое законодательство, локальные акты, условия коллективного и трудового договоров","предоставлять работу, обусловленную трудовым договором","обеспечивать безопасность и условия труда, соответствующие требованиям охраны труда","обеспечивать работников оборудованием, инструментами и документацией, необходимыми для работы","обеспечивать равную оплату за труд равной ценности","выплачивать заработную плату в полном размере и в установленные сроки","знакомить работников под роспись с локальными актами, связанными с их работой","осуществлять обязательное социальное страхование","возмещать вред, причинённый работникам в связи с исполнением трудовых обязанностей"])}]};
+const LC3={intro:"Основные нормы о рабочем времени, перерывах и отпуске по Трудовому кодексу РФ.",sections:[{h:"Рабочее время",p:"Нормальная продолжительность рабочего времени не может превышать 40 часов в неделю (ст. 91). Для отдельных категорий работников установлено сокращённое рабочее время."},{h:"Перерывы и выходные",p:"Перерыв для отдыха и питания — не более двух часов и не менее 30 минут (ст. 108). Еженедельный непрерывный отдых — не менее 42 часов (ст. 110). В нерабочие праздничные дни работа, как правило, не производится (ст. 112)."},{h:"Ежегодный отпуск",p:"Ежегодный основной оплачиваемый отпуск составляет 28 календарных дней (ст. 115). Право на отпуск за первый год работы возникает через шесть месяцев непрерывной работы, а по соглашению сторон отпуск можно получить и раньше (ст. 122)."},{h:"В СеверБанке",p:"Рабочий день — с 09:00 до 18:00, обед — с 13:00 до 14:00. Даты отпуска согласуйте с руководителем и оформите заявление через HR-специалиста."}]};
+const LC4={intro:"Оплата труда, трудовой договор и увольнение: краткая памятка по Трудовому кодексу РФ.",sections:[{h:"Заработная плата",p:"Заработная плата выплачивается не реже чем каждые полмесяца в день, установленный правилами внутреннего трудового распорядка, коллективным или трудовым договором (ст. 136). Выплата производится не позднее 15 календарных дней со дня окончания периода, за который она начислена. При увольнении окончательный расчёт производится в последний день работы (ст. 140)."},{h:"Трудовой договор",p:"Трудовой договор заключается в письменной форме в двух экземплярах: один передаётся работнику, другой хранится у работодателя (ст. 67). Сохраните свой экземпляр."},{h:"Испытательный срок",p:"Испытание не может превышать трёх месяцев, а для руководителей организаций, их заместителей и главных бухгалтеров — шести месяцев (ст. 70). В период испытания на работника распространяется трудовое законодательство в полном объёме."},{h:"Увольнение по собственному желанию",p:"Работник предупреждает работодателя письменно не позднее чем за две недели (ст. 80). В период испытательного срока — за три дня (ст. 71)."}]};
+const LC5={intro:"Деловая переписка — основной способ фиксировать рабочие договорённости.",sections:[{h:"Тема письма",p:"Пишите короткую и конкретную тему, по которой письмо легко найти: например, «Согласование отчёта за ноябрь — до 20.12»."},{h:"Структура",p:bl(["обращение и одно предложение о цели письма","суть: факты, вопросы, что нужно сделать","срок и ответственный за следующий шаг"])},{h:"Тон",p:"Пишите вежливо и по делу. Договорённости из чатов и устных разговоров дублируйте письменно. Если вопрос срочный, предупредите адресата в чате."}]};
+const FINALQ=[{q:"Какова нормальная продолжительность рабочего времени в неделю по ТК РФ?",o:["36 часов","40 часов","48 часов"],c:1},{q:"Сколько календарных дней составляет ежегодный основной оплачиваемый отпуск?",o:["14 дней","28 дней","21 день"],c:1},{q:"Как часто должна выплачиваться заработная плата?",o:["Раз в месяц","Не реже чем каждые полмесяца","Раз в квартал"],c:1},{q:"За какой срок обычно предупреждают об увольнении по собственному желанию?",o:["За три дня","За две недели","За два месяца"],c:1},{q:"Что обязан делать работодатель?",o:["Обеспечивать безопасность и условия труда","Хранить пароли сотрудников","Предоставлять работу только по желанию работника"],c:0}];
+const txt=c=>c.intro+"\n\n"+c.sections.map(s=>s.h+"\n"+s.p).join("\n\n");
+const labKB=()=>[
+ {id:"k6",title:"Права и обязанности работника (ст. 21 ТК РФ)",cat:"Трудовое законодательство",date:"2026-12-17",desc:"Основные права и обязанности работника.",text:txt(LC1),kw:"работник, права, обязанности, трудовая дисциплина, ТК РФ, статья 21",ans:"Работник вправе получать обусловленную договором работу, безопасное рабочее место, своевременную зарплату, отдых и оплачиваемый отпуск. Он обязан добросовестно исполнять обязанности, соблюдать правила внутреннего распорядка и трудовую дисциплину, требования охраны труда и беречь имущество работодателя.",src:"ТК РФ, статья 21 · Права и обязанности работника"},
+ {id:"k7",title:"Права и обязанности работодателя (ст. 22 ТК РФ)",cat:"Трудовое законодательство",date:"2026-12-17",desc:"Основные права и обязанности работодателя.",text:txt(LC2),kw:"работодатель, права, обязанности, безопасность, зарплата, ТК РФ, статья 22",ans:"Работодатель обязан предоставлять обусловленную договором работу, обеспечивать безопасные условия труда и оборудование, выплачивать зарплату в полном размере и в срок, обеспечивать равную оплату за труд равной ценности, осуществлять социальное страхование и возмещать вред. Он вправе поощрять работников и требовать соблюдения дисциплины.",src:"ТК РФ, статья 22 · Права и обязанности работодателя"},
+ {id:"k8",title:"Рабочее время и время отдыха",cat:"Трудовое законодательство",date:"2026-12-17",desc:"Рабочая неделя, перерывы, отпуск.",text:txt(LC3),kw:"рабочее время, неделя, перерыв, выходные, отдых, отпуск, 40 часов, 28 дней",ans:"Рабочая неделя — не более 40 часов. Перерыв на обед — от 30 минут до двух часов, непрерывный еженедельный отдых — не менее 42 часов. Ежегодный оплачиваемый отпуск — 28 календарных дней.",src:"ТК РФ, статьи 91, 108, 110, 115 · Рабочее время и время отдыха"},
+ {id:"k9",title:"Оплата труда, трудовой договор и увольнение",cat:"Трудовое законодательство",date:"2026-12-17",desc:"Зарплата, договор, испытательный срок, увольнение.",text:txt(LC4),kw:"зарплата, оплата, выплата, договор, испытательный, срок, увольнение, расчёт",ans:"Зарплата выплачивается не реже чем каждые полмесяца. Договор заключается письменно в двух экземплярах. Испытательный срок — до трёх месяцев. При увольнении по собственному желанию нужно предупредить работодателя за две недели, а в период испытания — за три дня.",src:"ТК РФ, статьи 67, 70, 80, 136 · Оплата труда и договор"},
+ {id:"k10",title:"Деловая переписка",cat:"Рабочие инструменты",date:"2026-12-17",desc:"Как писать рабочие письма.",text:txt(LC5),kw:"переписка, письмо, почта, тема, тон, деловая",ans:"Пишите короткую тему, в начале письма обозначайте цель, фиксируйте срок и ответственного, договорённости из чатов дублируйте письменно.",src:"Деловая переписка · Структура письма"}];
+const commonDays=()=>[
+ {title:'Добро пожаловать в СеверБанк',desc:'Познакомьтесь с банком, его ценностями и рабочим местом.',tasks:[T('d1t1','Приветствие от руководства',5),T('d1t2','История и ценности банка',10),T('d1t3','Знакомство с рабочим местом',10)]},
+ {title:'Знакомство с командой',desc:'Узнайте, как устроен ваш департамент и с кем предстоит работать.',tasks:[T('d2t1','Структура департамента',10),T('d2t2','Встреча с командой',10)]},
+ {title:'Внутренние правила',desc:'Познакомьтесь с основными правилами работы в СеверБанке и требованиями к сотрудникам.',tasks:[T('d3t1','Правила внутреннего трудового распорядка',10,rulesC),T('d3t2','Информационная безопасность',15,secC),{id:'d3t3',title:'Проверка знаний: внутренние правила',type:'test',min:5,questions:testQ}]},
+ {title:'Рабочие инструменты',desc:'Корпоративные сервисы, которыми вы будете пользоваться каждый день.',tasks:[T('d4t1','Корпоративная почта',10),T('d4t2','Внутренний чат и календарь',10)]},
+ {title:'Мои обязанности и команда',desc:'Ваша роль, зона ответственности и ключевые процессы команды.',tasks:[T('d5t1','Права и обязанности работника (ТК РФ)',10,LC1),T('d5t2','Права и обязанности работодателя (ТК РФ)',10,LC2)]},
+ {title:'Взаимодействие с коллегами',desc:'Как общаться, согласовывать и договариваться внутри банка.',tasks:[T('d6t1','Правила деловой переписки',10,LC5),T('d6t2','Встречи и согласования',10)]},
+ {title:'Основные рабочие процессы',desc:'Ключевые нормы трудового законодательства о времени, оплате и договоре.',tasks:[T('d7t1','Рабочее время и время отдыха',10,LC3),T('d7t2','Оплата труда, договор и увольнение',15,LC4)]},
+ {title:'Практические ситуации',desc:'Разбор типичных рабочих ситуаций.',tasks:[T('d8t1','Разбор практических кейсов',20)]},
+ {title:'Проверка знаний',desc:'Повторение пройденного.',tasks:[T('d9t1','Повторение материалов',15),{id:'d9t2',title:'Итоговый тест по трудовому законодательству',type:'test',min:5,questions:FINALQ}]},
+ {title:'Итоги адаптации',desc:'Подведите итоги и поделитесь обратной связью.',tasks:[T('d10t1','Обратная связь по адаптации',10)]}];
+const seedKB=()=>[
+ {id:'k1',title:'Положение об отпусках',cat:'Кадровые вопросы',date:'2026-11-10',desc:'Порядок оформления и согласования отпуска.',text:'Раздел 1. Общие положения. Ежегодный оплачиваемый отпуск предоставляется всем сотрудникам.\n\nРаздел 2. Порядок согласования. Чтобы оформить отпуск, сначала согласуйте даты с непосредственным руководителем. После согласования обратитесь к HR-специалисту Марии Волковой для оформления заявления.',kw:'отпуск, заявление, согласование, оформить, HR',ans:'Чтобы оформить отпуск, сначала согласуйте даты с непосредственным руководителем. После согласования обратитесь к HR-специалисту Марии Волковой для оформления заявления.',src:'Положение об отпусках СеверБанка · Раздел 2 «Порядок согласования»'},
+ {id:'k2',title:'Правила внутреннего трудового распорядка',cat:'Внутренние правила',date:'2026-11-12',desc:'Рабочее время, коммуникация, контакты.',text:'Стандартный рабочий день: с 09:00 до 18:00. Перерыв на обед: с 13:00 до 14:00.\n\nДля рабочих вопросов используйте корпоративную почту и внутренний чат. Договорённости фиксируйте письменно.\n\nПо вопросам графика и документов — к HR-специалисту Марии Волковой.',kw:'график, рабочее время, обед, распорядок, дисциплина',ans:'Стандартный рабочий день — с 09:00 до 18:00, обед с 13:00 до 14:00. По вопросам графика и документов обращайтесь к HR-специалисту Марии Волковой.',src:'Правила внутреннего трудового распорядка · Рабочее время'},
+ {id:'k3',title:'Основы информационной безопасности',cat:'Безопасность',date:'2026-11-15',desc:'Правила работы с паролями, письмами и документами.',text:'Не сообщайте пароль другим сотрудникам. Не открывайте подозрительные ссылки и вложения. Не передавайте внутренние документы третьим лицам. Блокируйте компьютер, если отходите.\n\nПри подозрительной ситуации сообщите в IT-службу: support@severbank.ru.',kw:'безопасность, информационная, пароль, правила, фишинг, подозрительное, письмо',ans:'Правила информационной безопасности собраны в материале «Основы информационной безопасности» (День 3 программы адаптации). Главное: не передавайте пароль, не открывайте подозрительные ссылки, блокируйте компьютер и сообщайте о подозрительных письмах в IT-службу.',src:'Основы информационной безопасности · Основные правила'},
+ {id:'k4',title:'Инструкция по корпоративной почте',cat:'Рабочие инструменты',date:'2026-11-18',desc:'Как получить доступ к почте и пользоваться ей.',text:'Доступ к корпоративной почте оформляется при выходе на работу: логин и временный пароль выдаёт HR-специалист. Если доступ не работает, отправьте заявку в IT-службу: support@severbank.ru.',kw:'почта, доступ, корпоративная, email, письма, логин',ans:'Доступ к корпоративной почте выдаётся при выходе на работу: логин и временный пароль передаёт HR-специалист. Если доступ не работает, напишите в IT-службу: support@severbank.ru.',src:'Инструкция по корпоративной почте · Получение доступа'},
+ {id:'k5',title:'Контакты технической поддержки',cat:'Контакты',date:'2026-11-20',desc:'К кому обращаться при технических проблемах.',text:'Если не работает компьютер, ноутбук или рабочая система, обратитесь в IT-службу: support@severbank.ru. Укажите ФИО, подразделение и опишите проблему.',kw:'компьютер, ноутбук, работает, поддержка, техподдержка, сломался, IT, контакты',ans:'Если не работает компьютер, напишите в IT-службу: support@severbank.ru. Укажите ФИО, подразделение и опишите проблему.',src:'Контакты технической поддержки · IT-служба'}];
+const seed=()=>({
+ mentors:[{id:'alex',name:'Александр Смирнов',pos:'Ведущий бизнес-аналитик',email:'a.smirnov@severbank.ru'},{id:'dmitry',name:'Дмитрий Орлов',pos:'Руководитель IT-поддержки',email:'d.orlov@severbank.ru'},{id:'pavel',name:'Павел Егоров',pos:'Старший менеджер клиентского сервиса',email:'p.egorov@severbank.ru'}],
+ hr:{id:'maria',name:'Мария Волкова',pos:'HR-специалист'},
+ accounts:[{login:'anna',pass:'anna123',role:'trainee',ref:'e1'},{login:'ilya',pass:'ilya123',role:'trainee',ref:'e2'},{login:'katya',pass:'katya123',role:'trainee',ref:'e3'},{login:'maria',pass:'maria123',role:'hr',ref:'maria'},{login:'alex',pass:'alex123',role:'mentor',ref:'alex'},{login:'dmitry',pass:'dmitry123',role:'mentor',ref:'dmitry'},{login:'pavel',pass:'pavel123',role:'mentor',ref:'pavel'}],
+ employees:[
+  {id:'e1',name:'Анна Кузнецова',pos:'Младший бизнес-аналитик',dept:'Департамент цифровых решений',deptShort:'Цифровые решения',email:'a.kuznetsova@severbank.ru',mentor:'alex',start:'2026-12-16',program:'p1',base:6,day:3,done:[],points:120,tests:{},finished:false,watch:true,
+   fb:'Анна быстро включилась в работу и успешно завершила первые два дня адаптации. Рекомендую уделить дополнительное внимание внутренним правилам и доступам к рабочим системам.',msgs:[{from:'Александр Смирнов',date:'18 декабря',text:'Анна, отлично начали! Сегодня уделите внимание правилам внутреннего распорядка и информационной безопасности. Если что-то будет непонятно, напишите мне.'}]},
+  {id:'e2',name:'Илья Морозов',pos:'Специалист поддержки',dept:'IT-служба',deptShort:'IT-служба',email:'i.morozov@severbank.ru',mentor:'dmitry',start:'2026-12-15',program:'p1',base:8,day:4,done:[],points:60,tests:{},finished:false,inactive:2,fb:'',msgs:[]},
+  {id:'e3',name:'Екатерина Белова',pos:'Менеджер по работе с клиентами',dept:'Клиентский сервис',deptShort:'Клиентский сервис',email:'e.belova@severbank.ru',mentor:'pavel',start:'2026-12-10',program:'p1',base:16,day:8,done:[],points:210,tests:{},finished:false,fb:'',msgs:[]},
+  {id:'e4',name:'Денис Павлов',pos:'Специалист финансового отдела',dept:'Финансы',deptShort:'Финансы',email:'d.pavlov@severbank.ru',mentor:'maria',start:'2026-12-01',program:'p1',base:20,day:10,done:[],points:350,tests:{},finished:true,fb:'',msgs:[]}],
+ programs:[{id:'p1',name:'Общая программа адаптации',dur:10,desc:'Базовая программа для всех новых сотрудников.',status:'Активна',days:commonDays()},{id:'p2',name:'Программа для IT-специалистов',dur:10,desc:'Расширенная программа для IT.',status:'Черновик',days:[],n:22},{id:'p3',name:'Программа для клиентского сервиса',dur:10,desc:'Программа для клиентского сервиса.',status:'Черновик',days:[],n:18}],
+ kb:seedKB().concat(labKB()),
+ questions:[{id:'q1',empId:'e1',text:'Как получить доступ к системе аналитики?',date:'18 декабря, 11:42',status:'wait',answer:''}],
+ chats:{},dm:{e1:[{from:'m',text:'Анна, отлично начали! Сегодня уделите внимание правилам внутреннего распорядка и информационной безопасности. Если что-то будет непонятно, напишите мне.',t:'18 декабря, 09:10'}]},
+ activity:[{emp:'e1',text:'Анна Кузнецова завершила День 2',when:'Сегодня, 09:35'},{emp:'e3',text:'Екатерина Белова прошла тест «Работа с клиентами»',when:'Вчера, 16:20'},{emp:'e2',text:'Илья Морозов открыл материал «Корпоративная почта»',when:'Вчера, 11:05'}],
+ session:null});
+let db;try{db=JSON.parse(localStorage.getItem(LS))}catch(e){}
+if(!db||!db.employees)db=seed();
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(db))}catch(e){}};
+let ui={tab:'home',view:null,openDay:null,kbq:'',kbc:'',eq:'',ed:'',es:'',tq:'',sub:'progs',trainee:null};
+
+/* ---------- helpers ---------- */
+const E=id=>db.employees.find(e=>e.id===id);
+const M=id=>db.mentors.find(m=>m.id===id)||(id==='maria'?{id:'maria',name:db.hr.name,pos:db.hr.pos,email:'m.volkova@severbank.ru'}:null);
+const P=e=>{const p=db.programs.find(x=>x.id===e.program);return p&&p.days.length?p:db.programs[0]};
+const totalTasks=p=>p.days.reduce((s,d)=>s+d.tasks.length,0);
+const isDone=(e,t)=>{if(e.finished||e.done.includes(t.id))return true;const p=P(e);const di=p.days.findIndex(d=>d.tasks.some(x=>x.id===t.id));return di+1<e.day};
+const doneCnt=e=>{const p=P(e),tt=totalTasks(p);return e.finished?tt:Math.min(tt,e.base+e.done.length)};
+const pct=e=>{const tt=totalTasks(P(e));return tt?Math.round(doneCnt(e)/tt*100):0};
+const status=e=>e.finished?'Завершено':'В процессе';
+const findTask=(e,tid)=>{const p=P(e);for(let i=0;i<p.days.length;i++){const t=p.days[i].tasks.find(x=>x.id===tid);if(t)return{t,n:i+1,day:p.days[i]}}return null};
+const greet=()=>{const h=new Date().getHours();return h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер'};
+const first=n=>n.split(' ')[0];
+const dayStatus=(e,n)=>e.finished||n<e.day?'Выполнен':n===e.day?'В процессе':'Не начат';
+const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)};
+const logAct=(e,text)=>{db.activity.unshift({emp:e.id,text,when:nowL()});db.activity=db.activity.slice(0,30)};
+function advance(e){const p=P(e);if(e.finished)return;while(true){const d=p.days[e.day-1];if(!d)break;if(d.tasks.every(t=>isDone(e,t))){if(e.day>=p.days.length){e.finished=true;break}e.day++;logAct(e,e.name+' завершил(а) День '+(e.day-1))}else break}}
+function complete(e,tid,pts){const f=findTask(e,tid);if(!f||isDone(e,f.t))return 0;e.done.push(tid);e.points+=pts;logAct(e,e.name+(f.t.type==='test'?' прошёл(а) тест «':' изучил(а) материал «')+f.t.title+'»');advance(e);save();return pts}
+
+/* ---------- login ---------- */
+function loginView(err){return `<div class="login"><div class="left"><div class="logo"><i>B</i>Belong</div><div><span class="badge">СТАРТ</span><h1>Начните свой путь в СеверБанке</h1><p>Все необходимое для первых рабочих дней — в одном месте. Изучайте материалы, выполняйте задания и задавайте вопросы.</p></div><div style="font-weight:600">Добро пожаловать в команду!</div></div>
+<div class="right"><form class="card lcard" id="loginForm"><h2>Вход в систему</h2><p class="mut" style="margin:6px 0 22px">Введите логин и пароль, чтобы продолжить.</p>
+${err?'<div class="err">Не удалось войти. Проверьте логин и пароль и попробуйте ещё раз.</div>':''}
+<div class="fld"><label class="f">Логин</label><input type="text" id="lg" autocomplete="username" autocapitalize="none"></div>
+<div class="fld"><label class="f">Пароль</label><input type="password" id="pw" autocomplete="current-password"></div>
+<label style="display:flex;gap:8px;align-items:center;margin-bottom:18px;cursor:pointer"><input type="checkbox" id="sp"> Показать пароль</label>
+<button class="btn full" type="submit">Войти</button>
+<p class="mut small" style="margin-top:16px;text-align:center">Возникли проблемы со входом? Обратитесь к HR-специалисту.</p>
+<div class="demo"><b>Демо-доступы</b> (нажмите, чтобы подставить):<br>Стажёр: <code data-act="fill" data-l="anna" data-p="anna123">anna / anna123</code><br>HR: <code data-act="fill" data-l="maria" data-p="maria123">maria / maria123</code><br>Наставник: <code data-act="fill" data-l="alex" data-p="alex123">alex / alex123</code><br><a href="#" data-act="reset" style="color:var(--g2)">Сбросить демо-данные</a></div></form></div></div>`}
+
+/* ---------- shell ---------- */
+function menu(role){return role==='trainee'?[['home','Главная','home'],['plan','Моя адаптация','plan'],['bot','Помощник','bot'],['mentor','Наставник','users'],['profile','Мой профиль','user']]:role==='hr'?[['home','Главная','home'],['emps','Сотрудники','users'],['prog','Программы и материалы','book']]:[['home','Главная','home'],['trainees','Мои стажёры','users']]}
+function who(){const s=db.session;if(s.role==='trainee'){const e=E(s.ref);return{name:e.name,sub:e.pos}}if(s.role==='hr')return{name:db.hr.name,sub:db.hr.pos};const m=M(s.ref);return{name:m.name,sub:m.pos}}
+function shell(){const s=db.session,w=who(),mn=menu(s.role);let body='';
+ try{body=views[s.role+':'+ui.tab]?views[s.role+':'+ui.tab]():''}catch(err){console.error(err);body='<div class="card">Ошибка отображения.</div>'}
+ const short={'Программы и материалы':'Программы','Моя адаптация':'Адаптация','Мой профиль':'Профиль','Моя адаптация':'План','Мои стажёры':'Стажёры'};
+ return `<div class="shell"><aside class="side"><div class="logo"><i>B</i><div>СЕВЕРБАНК<small>СТАРТ</small></div></div>
+<nav class="nav">${mn.map(m=>`<button class="${ui.tab===m[0]?'on':''}" data-act="go" data-tab="${m[0]}">${IC[m[2]]}<span>${window.innerWidth<=980?(short[m[1]]||m[1]):m[1]}</span></button>`).join('')}</nav>
+<div class="user"><div class="nm"><div class="av">${esc(ini(w.name))}</div><div><b>${esc(w.name)}</b><span>${esc(w.sub)}</span></div></div><button class="btn" data-act="logout">Выйти</button></div></aside>
+<div><div class="top"><div class="logo"><i>B</i>СТАРТ</div><button class="btn sec" data-act="logout">Выйти</button></div><main class="main">${body}</main></div></div>`}
+function render(){const app=$('#app');if(!db.session){app.innerHTML=loginView();return}app.innerHTML=shell();const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight}
+window.addEventListener('resize',()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>{if(db.session&&!document.activeElement.matches('input,textarea'))render()},250)});
+
+/* ---------- views ---------- */
+const views={};
+const stat=(n,l)=>`<div class="metric"><b>${n}</b><span>${l}</span></div>`;
+const pbar=p=>`<div class="bar"><i style="width:${p}%"></i></div>`;
+const taskRow=(e,t,n)=>{const d=isDone(e,t);return `<div class="task"><div><b>${esc(t.title)}</b><span class="mut small">${t.type==='test'?(t.questions.length+' вопросов'):(t.min+' минут')} · ${d?'<span style="color:var(--g2);font-weight:700">✓ Выполнено</span>':'Не выполнено'}</span></div><button class="btn sm ${d?'sec':''}" data-act="open" data-t="${t.id}">${t.type==='test'?(d?'Пройти снова':'Начать тест'):(d?'Открыть снова':(n===1?'Открыть':'Открыть'))}</button></div>`};
+
+/* trainee */
+views['trainee:home']=()=>{const e=E(db.session.ref),m=M(e.mentor),p=P(e),pc=pct(e),d=p.days[Math.min(e.day,p.days.length)-1],last=e.msgs[e.msgs.length-1];
+ const dayNo=e.finished?p.days.length:e.day;
+ return `<div class="hero"><h1>${greet()}, ${esc(first(e.name))}!</h1><p>Рады видеть вас в команде СеверБанка. Сегодня — ${e.finished?'финал':'день '+dayNo} вашей адаптации. Продолжайте знакомиться с компанией и задавайте вопросы, если понадобится помощь.</p></div>
+<div class="cols"><div class="stack">
+<div class="card"><h3>Мой прогресс</h3><div class="big">${pc}%</div><p class="mut" style="margin-top:8px">Программа адаптации пройдена на ${pc}%.</p>${pbar(pc)}<div class="row small mut"><span>День ${dayNo} из ${p.days.length}</span><span>${doneCnt(e)} из ${totalTasks(p)} заданий выполнено</span></div><div style="margin-top:16px"><button class="btn" data-act="goplan">Продолжить адаптацию</button></div></div>
+<div class="card"><h3>Задачи на сегодня</h3>${e.finished?'<p class="mut">Программа завершена. Поздравляем!</p>':d.tasks.map(t=>taskRow(e,t)).join('')}</div></div>
+<div class="stack">
+<div class="card pastel3"><h3>Мой наставник</h3><div class="row" style="justify-content:flex-start"><div class="av">${esc(ini(m.name))}</div><div><b>${esc(m.name)}</b><div class="small mut">${esc(m.pos)}</div></div></div><p class="small mut" style="margin:10px 0 4px">Ваш наставник на период адаптации</p><p class="small"><b>${esc(m.email)}</b></p><button class="btn sm dark" style="margin-top:10px" data-act="go" data-tab="mentor">Написать наставнику</button></div>
+<div class="card pastel"><h3>Мои баллы</h3><div class="big">${e.points}</div><p class="small" style="margin:8px 0">баллов · Вы получаете баллы за выполненные задания и тесты.</p>${e.points>0?'<span class="chip a">🏆 Первый шаг — вы выполнили первые задания программы</span>':''}</div>
+<div class="card pastel2"><h3>Сообщение от наставника</h3>${last?`<p class="small mut" style="margin-bottom:6px">${esc(last.from)} · ${esc(last.date)}</p><p>${esc(last.text)}</p>`:'<p class="mut">Пока нет сообщений.</p>'}</div></div></div>
+<div class="quick"><button data-act="goplan">Открыть план адаптации <span>→</span></button><button data-act="gobot">Задать вопрос помощнику <span>→</span></button><button data-act="kbview">Посмотреть базу знаний <span>→</span></button></div>`};
+
+views['trainee:plan']=()=>{const e=E(db.session.ref),p=P(e),v=ui.view;
+ if(v&&v.type==='material'){const f=findTask(e,v.tid);if(f){const d=isDone(e,f.t);return `<div class="bc"><a data-act="back">Моя адаптация</a> / <a data-act="back">День ${f.n}</a> / ${esc(f.t.title)}</div><div class="card read"><h1>${esc(f.t.title)}</h1><p>${esc(f.t.content.intro)}</p>${f.t.content.sections.map(s=>`<h3>${esc(s.h)}</h3><p>${esc(s.p)}</p>`).join('')}<div class="row" style="justify-content:flex-start;margin-top:26px">${d?'<span class="chip">✓ Материал изучен</span>':`<button class="btn" data-act="mdone" data-t="${f.t.id}">Материал изучен</button>`}<button class="btn sec" data-act="back">Назад к заданиям дня</button></div></div>`}}
+ if(v&&v.type==='test'){const f=findTask(e,v.tid),qs=f.t.questions,i=v.i,q=qs[i];return `<div class="bc"><a data-act="back">Моя адаптация</a> / <a data-act="back">День ${f.n}</a> / ${esc(f.t.title)}</div><div class="center card"><div class="row small mut"><b>Вопрос ${i+1} из ${qs.length}</b><span>${esc(f.t.title)}</span></div>${pbar(Math.round(i/qs.length*100))}<h2 style="margin-top:18px">${esc(q.q)}</h2><div class="opts">${q.o.map((o,k)=>`<button class="opt ${v.ans[i]===k?'on':''}" data-act="pick" data-k="${k}">${esc(o)}</button>`).join('')}</div><div class="row"><button class="btn sec" data-act="back">Выйти из теста</button><button class="btn" data-act="next" ${v.ans[i]==null?'disabled':''}>${i===qs.length-1?'Завершить тест':'Следующий вопрос'}</button></div></div>`}
+ if(v&&v.type==='result'){const pc=Math.round(v.score/v.total*100);return `<div class="center card res"><div style="font-size:50px">🎉</div><h1>Тест завершён!</h1><p class="mut" style="margin:10px 0">${v.score} из ${v.total} правильных ответов</p><div class="big">${pc}%</div>${v.pts?`<p style="margin:14px 0"><span class="chip a">+${v.pts} баллов</span></p>`:''}<p style="margin:14px 0">${v.score===v.total?'Отличный результат! Вы усвоили все основные правила.':'Хороший результат! Вы усвоили основные правила. Повторите материал по вопросу, в котором допустили ошибку.'}</p><button class="btn" data-act="back">Вернуться к Дню ${v.n}</button></div>`}
+ const open=ui.openDay==null?e.day:ui.openDay;
+ return `<div class="pg"><h1>Моя адаптация</h1><p>Ваш план на первые ${p.days.length} рабочих дней в СеверБанке. Выполняйте задания по порядку и отмечайте изученные материалы.</p><div class="sum"><span class="chip">Общий прогресс — ${pct(e)}%</span><span class="chip n">Начало — ${fmt(e.start)}</span><span class="chip n">Плановое завершение — 29.12.2026</span></div></div>
+ ${p.days.map((d,i)=>{const n=i+1,st=dayStatus(e,n),cur=!e.finished&&n===e.day,fut=!e.finished&&n>e.day,isOpen=open===n;
+ return `<div class="day ${cur?'cur':''} ${fut?'fut':''}"><div class="hd" data-act="toggle" data-n="${n}"><div class="num">${st==='Выполнен'?'✓':n}</div><div class="t"><b>День ${n}</b><div class="mut small">${esc(d.title)} · ${d.tasks.length} ${d.tasks.length===1?'задание':d.tasks.length<5?'задания':'заданий'}</div></div><span class="chip ${st==='Выполнен'?'':st==='В процессе'?'p':'n'}">${st}</span></div>
+ ${isOpen?`<div class="bd"><h3>День ${n}. ${esc(d.title)}</h3><p class="mut" style="margin-bottom:14px">${esc(d.desc||'')}</p>${fut?'<p class="mut">Задания откроются, когда вы завершите предыдущие дни.</p>':d.tasks.map(t=>taskRow(e,t)).join('')}<div style="margin-top:14px"><button class="btn sec sm" data-act="collapse">Вернуться к плану адаптации</button></div></div>`:''}</div>`}).join('')}`};
+
+views['trainee:bot']=()=>{const e=E(db.session.ref),ch=db.chats[e.id]||[];
+ const msg=(m,i)=>{if(m.r==='me')return `<div class="bub me">${esc(m.text)}</div>`;
+  if(m.r==='mentor')return `<div class="bub men"><b>Ответ наставника · ${esc(m.author)}</b><br>${esc(m.text)}</div>`;
+  if(m.nf)return `<div class="bub bot">Я не нашёл точный ответ на этот вопрос в корпоративной базе знаний. Чтобы не вводить вас в заблуждение, предлагаю передать вопрос наставнику.<div style="margin-top:12px">${m.sent?'<span class="chip">Вопрос отправлен '+esc(M(e.mentor).name)+'. Вы увидите ответ здесь, когда наставник его добавит.</span>':`<button class="btn sm amber" data-act="tomentor" data-i="${i}">Передать вопрос наставнику</button>`}</div></div>`;
+  return `<div class="bub bot">${esc(m.text)}<div class="src">Источник: ${esc(m.src)}<br><a data-act="kbopen" data-k="${m.kb}">Открыть материал</a><div style="margin-top:8px">${m.rated?'Спасибо за оценку!':`Ответ помог? <button class="btn sm sec" data-act="rate" data-i="${i}" data-v="1">Да</button> <button class="btn sm sec" data-act="rate" data-i="${i}" data-v="0">Нет</button>`}</div></div></div>`};
+ return `<div class="chat"><div class="pg" style="margin-bottom:12px"><h1>Помощник СеверБанка</h1><p>Ответы на вопросы о компании, правилах и рабочих процессах — на основе корпоративной базы знаний.</p></div>
+ <div class="msgs" id="msgs"><div class="bub bot">Привет, ${esc(first(e.name))}! Я помогу найти информацию во внутренних материалах СеверБанка. Выберите популярный вопрос или напишите свой.</div>
+ <div class="chips">${['Как оформить отпуск?','Как получить доступ к корпоративной почте?','К кому обратиться, если не работает компьютер?','Где найти правила информационной безопасности?','Какие обязанности у работодателя по ТК РФ?'].map(q=>`<button data-act="ask" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>${ch.map(msg).join('')}</div>
+ <form class="inp" id="chatForm"><input type="text" id="chatIn" placeholder="Напишите свой вопрос..." autocomplete="off"><button class="btn" type="submit">Отправить</button></form></div>`};
+
+views['trainee:profile']=()=>{const e=E(db.session.ref),m=M(e.mentor);
+ return `<div class="pg" style="max-width:680px;margin:0 auto 18px"><h1>Мой профиль</h1></div><div class="card profile"><div class="av lg">${esc(ini(e.name))}</div><dl class="kv" style="flex:1">${[['ФИО',e.name],['Должность',e.pos],['Подразделение',e.dept],['Дата начала работы',fmt(e.start).replace(/(\d+)\.(\d+)\.(\d+)/,(a,d,mo,y)=>d+' '+['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'][+mo-1]+' '+y)],['Корпоративная почта',e.email],['Наставник',m.name],['Баланс достижений',e.points+' баллов'],['Статус',e.finished?'Адаптация завершена':'Проходит адаптацию']].map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl></div><div style="text-align:center;margin-top:20px"><button class="btn sec" data-act="logout">Выйти из системы</button></div>`};
+
+const dmT=(e,role)=>{const th=(db.dm&&db.dm[e.id])||[],mine=role==='trainee'?'e':'m';return `<div class="thread" id="msgs">${th.length?th.map(m=>`<div class="bub ${m.from===mine?'me':'bot'}"><div class="small" style="opacity:.7;margin-bottom:2px">${m.from==='m'?esc(M(e.mentor).name):esc(e.name)} · ${esc(m.t)}</div>${esc(m.text)}</div>`).join(''):'<p class="mut">Сообщений пока нет. Напишите первым.</p>'}</div><form class="inp" id="dmForm" data-emp="${e.id}"><input type="text" id="dmIn" placeholder="Напишите сообщение..." autocomplete="off"><button class="btn" type="submit">Отправить</button></form>`};
+const unread=e=>{const th=(db.dm&&db.dm[e.id])||[];return th.length&&th[th.length-1].from==='e'};
+function sendDM(emp,from,text){if(!text.trim())return;db.dm=db.dm||{};(db.dm[emp]=db.dm[emp]||[]).push({from,text:text.trim(),t:dateL()});const e=E(emp);if(from==='m')e.msgs.push({from:M(e.mentor).name,date:dateL(),text:text.trim()});logAct(e,from==='e'?e.name+' написал(а) наставнику':M(e.mentor).name+' написал(а) '+e.name);save();render();const i=$('#dmIn');if(i)i.focus()}
+views['trainee:mentor']=()=>{const e=E(db.session.ref),m=M(e.mentor);return `<div class="pg"><h1>Мой наставник</h1><p>Задайте вопрос наставнику напрямую: он увидит сообщение в своём кабинете.</p></div><div class="cols"><div class="card"><h3>Переписка</h3>${dmT(e,'trainee')}</div><div class="card pastel3"><div class="row" style="justify-content:flex-start"><div class="av">${esc(ini(m.name))}</div><div><b>${esc(m.name)}</b><div class="small mut">${esc(m.pos)}</div></div></div><p class="small" style="margin:12px 0"><b>${esc(m.email)}</b></p><a class="btn sm sec" href="mailto:${esc(m.email)}?subject=${encodeURIComponent('Вопрос по адаптации: '+e.name)}">Написать на почту</a></div></div>`};
+/* HR */
+const empRows=list=>list.length?`<div class="tbw"><table class="rs"><thead><tr><th>ФИО</th><th>Должность</th><th>Отдел</th><th>Наставник</th><th>Начало</th><th>Прогресс / статус</th></tr></thead><tbody>${list.map(e=>`<tr class="click" data-act="empcard" data-id="${e.id}"><td data-l="ФИО"><b>${esc(e.name)}</b></td><td data-l="Должность">${esc(e.pos)}</td><td data-l="Отдел">${esc(e.deptShort||e.dept)}</td><td data-l="Наставник">${esc(M(e.mentor).name)}</td><td data-l="Начало">${fmt(e.start)}</td><td data-l="Прогресс"><span class="mini"><i style="width:${pct(e)}%"></i></span>${pct(e)}% · <span class="chip ${e.finished?'':'p'}">${status(e)}</span></td></tr>`).join('')}</tbody></table></div>`:'<p class="mut" style="padding:14px">Ничего не найдено.</p>';
+views['hr:home']=()=>{const em=db.employees,on=em.filter(e=>!e.finished).length+4,rec=[...em].sort((a,b)=>b.start.localeCompare(a.start)).slice(0,3),att=[];
+ em.forEach(e=>{if(e.finished)return;if(e.watch&&!P(e).days[e.day-1].tasks.every(t=>isDone(e,t)))att.push(e.name+' — не завершены задания Дня '+e.day+'.');if(e.inactive)att.push(e.name+' — нет активности '+e.inactive+' рабочих дня.')});
+ const wq=db.questions.filter(q=>q.status==='wait').length;if(wq)att.push(wq+' '+(wq===1?'вопрос ожидает':'вопроса ожидают')+' ответа наставника.');
+ return `<div class="hero"><h1>${greet()}, ${esc(first(db.hr.name))}!</h1><p>Здесь вы можете управлять адаптацией новых сотрудников и отслеживать ход программ.</p></div>
+ <div class="metrics">${stat(on,'Сотрудники на адаптации')}${stat(db.programs.filter(p=>p.status==='Активна').length+4,'Активные программы')}${stat(12+em.filter(e=>e.finished).length-1,'Завершили адаптацию')}${stat(Math.round(em.reduce((s,e)=>s+pct(e),0)/em.length*0+68)+'%','Средний прогресс')}</div>
+ <div class="row" style="margin-bottom:18px;justify-content:flex-start"><button class="btn" data-act="addemp">+ Добавить сотрудника</button><button class="btn sec" data-act="go" data-tab="emps">Открыть список сотрудников</button><button class="btn sec" data-act="addkb">Добавить материал</button></div>
+ <div class="cols"><div class="card"><h3>Последние сотрудники</h3>${empRows(rec)}</div><div class="card pastel"><h3>Требуют внимания</h3>${att.length?att.map(a=>`<div class="act"><div class="dot" style="background:var(--a)"></div><div>${esc(a)}</div></div>`).join(''):'<p class="mut">Всё в порядке.</p>'}</div></div>`};
+const filterEmps=()=>{const q=ui.eq.toLowerCase();return db.employees.filter(e=>(!q||(e.name+' '+e.pos).toLowerCase().includes(q))&&(!ui.ed||e.deptShort===ui.ed)&&(!ui.es||status(e)===ui.es))};
+views['hr:emps']=()=>{const ds=[...new Set(db.employees.map(e=>e.deptShort))];
+ return `<div class="row pg"><div><h1>Сотрудники</h1><p>Список сотрудников, проходящих программу адаптации.</p></div><button class="btn" data-act="addemp">+ Добавить сотрудника</button></div>
+ <div class="tools"><input type="text" data-in="eq" placeholder="Поиск по имени или должности..." value="${esc(ui.eq)}"><select data-in="ed"><option value="">Все отделы</option>${ds.map(d=>`<option ${ui.ed===d?'selected':''}>${esc(d)}</option>`).join('')}</select><select data-in="es"><option value="">Все статусы</option>${['В процессе','Завершено'].map(d=>`<option ${ui.es===d?'selected':''}>${d}</option>`).join('')}</select></div><div class="card" id="tbl">${empRows(filterEmps())}</div>`};
+const kbRows=()=>{const q=ui.kbq.toLowerCase();const l=db.kb.filter(k=>(!q||(k.title+' '+k.kw).toLowerCase().includes(q))&&(!ui.kbc||k.cat===ui.kbc));return l.length?`<div class="tbw"><table class="rs"><thead><tr><th>Материал</th><th>Категория</th><th>Дата обновления</th></tr></thead><tbody>${l.map(k=>`<tr class="click" data-act="kbopen" data-k="${k.id}"><td data-l="Материал"><b>${esc(k.title)}</b></td><td data-l="Категория"><span class="chip p">${esc(k.cat)}</span></td><td data-l="Обновлено">${fmt(k.date)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut" style="padding:14px">Ничего не найдено.</p>'};
+views['hr:prog']=()=>{const cats=[...new Set(db.kb.map(k=>k.cat))];
+ return `<div class="pg"><h1>Программы и материалы</h1><p>Управляйте планами адаптации и корпоративными учебными материалами.</p></div>
+ <div class="tools" style="margin-top:0"><button class="btn ${ui.sub==='progs'?'':'sec'}" data-act="sub" data-s="progs">Программы адаптации</button><button class="btn ${ui.sub==='kb'?'':'sec'}" data-act="sub" data-s="kb">База знаний</button></div>
+ ${ui.sub==='progs'?`<div class="row" style="margin-bottom:14px"><h2>Программы адаптации</h2><button class="btn" data-act="newprog">+ Создать программу</button></div>${db.programs.map(p=>`<div class="card" style="margin-bottom:14px"><div class="row"><div><h3 style="margin:0">${esc(p.name)}</h3><p class="mut small">${esc(p.dur)} рабочих дней · ${p.days.length?totalTasks(p):p.n||0} заданий</p></div><div class="row"><span class="chip ${p.status==='Активна'?'':'a'}">${p.status}</span><button class="btn sm sec" data-act="editprog" data-id="${p.id}">Редактировать</button></div></div></div>`).join('')}`
+ :`<div class="row"><div><h2>База знаний</h2><p class="mut small">Материалы, которые доступны сотрудникам и используются помощником для поиска ответов.</p></div><button class="btn" data-act="addkb">+ Добавить материал</button></div><div class="tools"><input type="text" data-in="kbq" placeholder="Найти материал..." value="${esc(ui.kbq)}"><select data-in="kbc"><option value="">Все категории</option>${cats.map(c=>`<option ${ui.kbc===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div><div class="card" id="tbl">${kbRows()}</div>`}`};
+
+/* mentor */
+const mine=()=>db.employees.filter(e=>e.mentor===db.session.ref);
+const trRows=(list,cta)=>`<div class="tbw"><table class="rs"><thead><tr><th>Стажёр</th><th>Должность</th><th>Этап</th><th>Прогресс</th><th></th></tr></thead><tbody>${list.map(e=>`<tr class="click" data-act="trainee" data-id="${e.id}"><td data-l="Стажёр"><b>${esc(e.name)}</b>${unread(e)?' <span class="chip a">✉ новое</span>':''}</td><td data-l="Должность">${esc(e.pos)}</td><td data-l="Этап">День ${e.day} из ${P(e).days.length}</td><td data-l="Прогресс"><span class="mini"><i style="width:${pct(e)}%"></i></span>${pct(e)}% · <span class="chip ${e.finished?'':'p'}">${status(e)}</span></td><td><button class="btn sm sec" data-act="trainee" data-id="${e.id}">${cta}</button></td></tr>`).join('')}</tbody></table></div>`;
+views['mentor:home']=()=>{const ms=mine(),m=M(db.session.ref),qs=db.questions.filter(q=>q.status==='wait'&&ms.some(e=>e.id===q.empId)),ids=ms.map(e=>e.id),act=db.activity.filter(a=>ids.includes(a.emp)).slice(0,6);
+ const avg=ms.length?Math.round(ms.reduce((s,e)=>s+pct(e),0)/ms.length):0;
+ return `<div class="hero"><h1>${greet()}, ${esc(first(m.name))}!</h1><p>Следите за прогрессом стажёров, отвечайте на вопросы и помогайте им пройти адаптацию.</p></div>
+ <div class="metrics">${stat(ms.length,'Мои стажёры')}${stat(ms.filter(e=>!e.finished).length,'Активные адаптации')}${stat(avg+'%','Средний прогресс')}${stat(qs.length,'Вопросы без ответа')}</div>
+ <div class="cols"><div class="card"><h3>Мои стажёры</h3>${ms.length?trRows(ms,'Подробнее'):'<p class="mut">Стажёров пока нет.</p>'}</div>
+ <div class="card pastel"><h3>Вопросы от стажёров</h3>${qs.length?qs.map(q=>`<div style="margin-bottom:14px"><b>${esc(E(q.empId).name)}</b><div class="small mut">${esc(q.date)}</div><p style="margin:6px 0">${esc(q.text)}</p><span class="chip a">Ожидает ответа</span> <button class="btn sm" data-act="answer" data-id="${q.id}">Ответить</button></div>`).join(''):'<p class="mut">Новых вопросов нет.</p>'}</div></div>
+ <div class="card" style="margin-top:22px"><h3>Последняя активность</h3>${act.length?act.map(a=>`<div class="act"><div class="dot"></div><div>${esc(a.text)} · <span class="mut">${esc(a.when)}</span></div></div>`).join(''):'<p class="mut">Пока нет активности.</p>'}</div>`};
+views['mentor:trainees']=()=>{
+ if(ui.trainee){const e=E(ui.trainee),p=P(e),qs=db.questions.filter(q=>q.empId===e.id),t3=e.tests&&e.tests.d3t3;
+  return `<div class="bc"><a data-act="tback">Мои стажёры</a> / ${esc(e.name)}</div><div class="card" style="margin-bottom:20px"><div class="row" style="justify-content:flex-start;gap:18px"><div class="av lg" style="width:76px;height:76px;font-size:26px">${esc(ini(e.name))}</div><div><h1>${esc(e.name)}</h1><p class="mut">${esc(e.pos)} · ${esc(e.dept)}</p></div></div><dl class="kv" style="margin-top:18px"><dt>Дата начала</dt><dd>${fmt(e.start)}</dd><dt>Программа</dt><dd>${esc(p.name)}</dd><dt>Текущий этап</dt><dd>День ${e.day}</dd><dt>Общий прогресс</dt><dd>${pct(e)}%</dd></dl></div>
+  <div class="cols"><div class="stack"><div class="card"><h3>Выполнение программы</h3>${p.days.map((d,i)=>{const s=dayStatus(e,i+1);return `<div class="act"><div class="dot" style="background:${s==='Выполнен'?'var(--g)':s==='В процессе'?'#7b8cf5':'#c8d2cc'}"></div><div style="flex:1">День ${i+1} — ${esc(d.title)}</div><span class="chip ${s==='Выполнен'?'':s==='В процессе'?'p':'n'}">${s.toLowerCase()}</span></div>`}).join('')}</div>
+  <div class="card"><h3>Результаты тестов</h3><div class="act"><div class="dot"></div><div>Вводный тест — ${e.day>1||e.finished?'5/5 (100%)':'ещё не пройден'}</div></div><div class="act"><div class="dot"></div><div>Тест по внутренним правилам — ${t3!=null?t3+'/5 ('+t3*20+'%)':'ещё не пройден'}</div></div></div></div>
+  <div class="stack"><div class="card pastel"><h3>Вопросы стажёра</h3>${qs.length?qs.map(q=>`<div style="margin-bottom:12px"><div class="small mut">${esc(q.date)}</div>«${esc(q.text)}»<br><span class="chip ${q.status==='wait'?'a':''}">${q.status==='wait'?'Статус: ожидает ответа':'Отвечено'}</span> ${q.status==='wait'?`<button class="btn sm" data-act="answer" data-id="${q.id}">Ответить</button>`:''}</div>`).join(''):'<p class="mut">Вопросов нет.</p>'}</div>
+  <div class="card"><h3>Переписка со стажёром</h3>${dmT(e,'mentor')}</div><div class="card"><h3>Обратная связь</h3><p>${esc(e.fb||'Пока обратной связи нет.')}</p>${e.msgs.slice().reverse().map(m=>`<div class="act"><div class="dot" style="background:var(--a)"></div><div><span class="small mut">${esc(m.date)}</span><br>${esc(m.text)}</div></div>`).join('')}<div class="fld" style="margin-top:14px"><textarea id="cm" placeholder="Напишите комментарий для стажёра..."></textarea></div><button class="btn" data-act="sendcm" data-id="${e.id}">Отправить комментарий</button></div></div></div>`}
+ const q=ui.tq.toLowerCase(),l=mine().filter(e=>!q||e.name.toLowerCase().includes(q));
+ return `<div class="pg"><h1>Мои стажёры</h1><p>Сотрудники, за адаптацию которых вы отвечаете.</p></div><div class="tools"><input type="text" data-in="tq" placeholder="Поиск по имени..." value="${esc(ui.tq)}"></div><div class="card" id="tbl">${l.length?trRows(l,'Открыть карточку'):'<p class="mut">Ничего не найдено.</p>'}</div>`};
+
+/* ---------- modal ---------- */
+function modal(title,body,ft){$('#modal').innerHTML=`<div class="modalbg" data-act="bg"><div class="modal"><div class="mh"><h2>${title}</h2><button class="x" data-act="close">✕</button></div>${body}${ft?`<div class="ft">${ft}</div>`:''}</div></div>`}
+const close=()=>{$('#modal').innerHTML=''};
+const val=id=>($('#'+id)||{value:''}).value.trim();
+const opt=(arr,sel)=>arr.map(a=>`<option value="${esc(a[0])}" ${a[0]===sel?'selected':''}>${esc(a[1])}</option>`).join('');
+
+function answerBot(text){const toks=text.toLowerCase().replace(/[^а-яa-z0-9\s]/g,' ').split(/\s+/).filter(w=>w.length>2&&!['как','где','что','кто','кому','куда','если','для','при','или','это','надо','нужно','можно'].includes(w));
+ let best=null,bs=-1,bn=0;
+ db.kb.forEach(k=>{const ws=(k.title+' '+k.kw).toLowerCase().replace(/[^а-яa-z0-9\s]/g,' ').split(/\s+/).filter(w=>w.length>2);const s4=new Set(ws.map(w=>w.slice(0,4))),s6=new Set(ws.map(w=>w.slice(0,6)));const n4=toks.filter(t=>s4.has(t.slice(0,4))).length,n6=toks.filter(t=>s6.has(t.slice(0,6))).length,sc=n4*10+n6;if(sc>bs){bs=sc;bn=n4;best=k}});
+ return best&&bn>=Math.min(2,toks.length||2)&&bn>=(toks.length===1?1:2)?best:null}
+function ask(text){const e=E(db.session.ref);if(!text.trim())return;const ch=db.chats[e.id]=db.chats[e.id]||[];ch.push({r:'me',text});const k=answerBot(text);
+ if(k)ch.push({r:'bot',text:k.ans||k.desc,src:k.src||k.title,kb:k.id});else ch.push({r:'bot',nf:true,q:text});save();render()}
+
+/* ---------- actions ---------- */
+const A={
+ fill:d=>{$('#lg').value=d.l;$('#pw').value=d.p},
+ reset:()=>{if(confirm('Сбросить все демо-данные?')){localStorage.removeItem(LS);db=seed();ui={tab:'home',view:null,openDay:null,kbq:'',kbc:'',eq:'',ed:'',es:'',tq:'',sub:'progs',trainee:null};render()}},
+ go:d=>{ui.tab=d.tab;ui.view=null;ui.trainee=null;ui.openDay=null;render();scrollTo(0,0)},
+ goplan:()=>A.go({tab:'plan'}),gobot:()=>A.go({tab:'bot'}),
+ logout:()=>{db.session=null;ui.tab='home';ui.view=null;save();render()},
+ toggle:d=>{const n=+d.n,cur=ui.openDay==null?E(db.session.ref).day:ui.openDay;ui.openDay=cur===n?0:n;render()},
+ collapse:()=>{ui.openDay=0;render();scrollTo(0,0)},
+ open:d=>{const e=E(db.session.ref),f=findTask(e,d.t);if(!f)return;ui.tab='plan';ui.view=f.t.type==='test'?{type:'test',tid:f.t.id,i:0,ans:[]}:{type:'material',tid:f.t.id};render();scrollTo(0,0)},
+ back:()=>{const e=E(db.session.ref);const f=ui.view&&findTask(e,ui.view.tid);ui.openDay=f?f.n:(ui.view&&ui.view.n)||null;ui.view=null;render();scrollTo(0,0)},
+ mdone:d=>{const e=E(db.session.ref),pts=complete(e,d.t,10);toast(pts?'Материал изучен! +'+pts+' баллов':'Готово');const f=findTask(e,d.t);ui.openDay=f.n;ui.view=null;render();scrollTo(0,0)},
+ pick:d=>{ui.view.ans[ui.view.i]=+d.k;render()},
+ next:()=>{const v=ui.view,e=E(db.session.ref),f=findTask(e,v.tid),qs=f.t.questions;if(v.i<qs.length-1){v.i++;render();return}
+  const score=qs.filter((q,i)=>v.ans[i]===q.c).length,first=!isDone(e,f.t);e.tests=e.tests||{};e.tests[f.t.id]=score;let pts=0;if(first)pts=complete(e,f.t.id,score*10);else save();
+  ui.view={type:'result',score,total:qs.length,pts,n:f.n,tid:f.t.id};render();scrollTo(0,0)},
+ ask:d=>ask(d.q),
+ tomentor:d=>{const e=E(db.session.ref),ch=db.chats[e.id],m=ch[+d.i];m.sent=true;db.questions.unshift({id:uid(),empId:e.id,text:m.q,date:dateL(),status:'wait',answer:''});logAct(e,e.name+' задал(а) вопрос наставнику');save();toast('Вопрос отправлен наставнику');render()},
+ rate:d=>{db.chats[db.session.ref][+d.i].rated=1;save();toast(d.v==='1'?'Спасибо за оценку!':'Спасибо, мы улучшим ответы');render()},
+ kbopen:d=>{const k=db.kb.find(x=>x.id===d.k);if(!k)return;modal(esc(k.title),`<span class="chip p">${esc(k.cat)}</span> <span class="small mut">Обновлено ${fmt(k.date)}</span><p style="margin:14px 0;white-space:pre-wrap">${esc(k.text)}</p>`,'<button class="btn sec" data-act="close">Закрыть</button>')},
+ kbview:()=>{modal('База знаний',db.kb.map(k=>`<div class="task"><div><b>${esc(k.title)}</b><span class="small mut">${esc(k.cat)}</span></div><button class="btn sm sec" data-act="kbopen" data-k="${k.id}">Открыть</button></div>`).join(''),'')},
+ close:()=>close(),bg:(d,el,ev)=>{if(ev.target===el)close()},
+ sub:d=>{ui.sub=d.s;render()},
+ /* HR */
+ addemp:()=>{modal('Добавление сотрудника',`<div class="g2"><div class="fld"><label class="f">ФИО</label><input type="text" id="a_n"></div><div class="fld"><label class="f">Корпоративная почта</label><input type="email" id="a_e"></div><div class="fld"><label class="f">Должность</label><input type="text" id="a_p"></div><div class="fld"><label class="f">Подразделение</label><input type="text" id="a_d"></div><div class="fld"><label class="f">Дата выхода на работу</label><input type="date" id="a_s" value="2026-12-21"></div><div class="fld"><label class="f">Наставник</label><select id="a_m">${opt(db.mentors.map(m=>[m.id,m.name]))}</select></div></div><div class="fld"><label class="f">Программа адаптации</label><select id="a_g">${opt(db.programs.filter(p=>p.status==='Активна').map(p=>[p.id,'Общая программа на '+p.dur+' дней']))}</select></div><div class="g2"><div class="fld"><label class="f">Логин</label><input type="text" id="a_l" autocapitalize="none"></div><div class="fld"><label class="f">Временный пароль</label><input type="text" id="a_w"></div></div><div id="a_err"></div>`,'<button class="btn sec" data-act="close">Отмена</button><button class="btn" data-act="saveemp">Сохранить сотрудника</button>')},
+ saveemp:()=>{const n=val('a_n'),l=val('a_l').toLowerCase(),w=val('a_w');const bad=m=>{$('#a_err').innerHTML='<div class="err">'+m+'</div>'};
+  if(!n||!val('a_e')||!val('a_p')||!val('a_d')||!val('a_s')||!l||!w)return bad('Заполните все поля.');if(db.accounts.some(a=>a.login===l))return bad('Такой логин уже существует.');
+  const e={id:uid(),name:n,pos:val('a_p'),dept:val('a_d'),deptShort:val('a_d'),email:val('a_e'),mentor:val('a_m'),start:val('a_s'),program:val('a_g'),base:0,day:1,done:[],points:0,tests:{},finished:false,fb:'',msgs:[]};
+  db.employees.push(e);db.accounts.push({login:l,pass:w,role:'trainee',ref:e.id});save();close();toast('Сотрудник добавлен. Программа адаптации назначена.');render()},
+ empcard:d=>{const e=E(d.id),p=P(e);modal(esc(e.name),`<p class="mut" style="margin-bottom:14px">${esc(e.pos)} · ${esc(e.dept)}</p><dl class="kv"><dt>Дата начала</dt><dd>${fmt(e.start)}</dd><dt>Наставник</dt><dd>${esc(M(e.mentor).name)}</dd><dt>Программа</dt><dd>${esc(p.name)}</dd><dt>Логин</dt><dd>${esc((db.accounts.find(a=>a.ref===e.id)||{}).login||'—')}</dd></dl><div style="margin-top:16px"><b>Прогресс: ${pct(e)}%</b> · Выполнено ${doneCnt(e)} из ${totalTasks(p)} заданий${pbar(pct(e))}</div><p style="margin-top:10px"><a style="color:var(--g2);font-weight:700;cursor:pointer" data-act="prgdetail" data-id="${e.id}">Посмотреть подробный прогресс</a></p><div class="ft" style="justify-content:flex-start"><button class="btn sm sec" data-act="editemp" data-id="${e.id}">Изменить данные</button><button class="btn sm sec" data-act="chmentor" data-id="${e.id}">Сменить наставника</button><button class="btn sm sec" data-act="chprog" data-id="${e.id}">Изменить программу</button></div>`,'')},
+ prgdetail:d=>{const e=E(d.id),p=P(e);modal('Прогресс: '+esc(e.name),p.days.map((x,i)=>{const s=dayStatus(e,i+1);return `<div class="act"><div class="dot" style="background:${s==='Выполнен'?'var(--g)':s==='В процессе'?'#7b8cf5':'#c8d2cc'}"></div><div style="flex:1">День ${i+1}. ${esc(x.title)}</div><span class="chip ${s==='Выполнен'?'':s==='В процессе'?'p':'n'}">${s}</span></div>`}).join(''),`<button class="btn sec" data-act="empcard" data-id="${e.id}">Назад</button>`)},
+ editemp:d=>{const e=E(d.id);modal('Изменить данные',`<div class="fld"><label class="f">ФИО</label><input type="text" id="x_n" value="${esc(e.name)}"></div><div class="fld"><label class="f">Должность</label><input type="text" id="x_p" value="${esc(e.pos)}"></div><div class="fld"><label class="f">Подразделение</label><input type="text" id="x_d" value="${esc(e.dept)}"></div><div class="fld"><label class="f">Почта</label><input type="email" id="x_e" value="${esc(e.email)}"></div>`,`<button class="btn sec" data-act="empcard" data-id="${e.id}">Отмена</button><button class="btn" data-act="saveedit" data-id="${e.id}">Сохранить</button>`)},
+ saveedit:d=>{const e=E(d.id);if(!val('x_n'))return;e.name=val('x_n');e.pos=val('x_p');e.dept=val('x_d');e.deptShort=val('x_d');e.email=val('x_e');save();close();toast('Данные сохранены');render()},
+ chmentor:d=>{const e=E(d.id);modal('Сменить наставника',`<div class="fld"><select id="x_m">${opt(db.mentors.map(m=>[m.id,m.name]),e.mentor)}</select></div>`,`<button class="btn sec" data-act="empcard" data-id="${e.id}">Отмена</button><button class="btn" data-act="savement" data-id="${e.id}">Сохранить</button>`)},
+ savement:d=>{E(d.id).mentor=val('x_m');save();close();toast('Наставник изменён');render()},
+ chprog:d=>{const e=E(d.id);modal('Изменить программу',`<div class="fld"><select id="x_g">${opt(db.programs.filter(p=>p.status==='Активна'&&p.days.length).map(p=>[p.id,p.name]),e.program)}</select></div>`,`<button class="btn sec" data-act="empcard" data-id="${e.id}">Отмена</button><button class="btn" data-act="saveprog" data-id="${e.id}">Сохранить</button>`)},
+ saveprog:d=>{E(d.id).program=val('x_g');save();close();toast('Программа изменена');render()},
+ addkb:()=>{const cats=[...new Set(db.kb.map(k=>k.cat))];modal('Новый материал',`<div class="fld"><label class="f">Название материала</label><input type="text" id="k_t"></div><div class="fld"><label class="f">Категория</label><input type="text" id="k_c" list="cl" placeholder="Например, Кадровые вопросы"><datalist id="cl">${cats.map(c=>`<option>${esc(c)}</option>`).join('')}</datalist></div><div class="fld"><label class="f">Краткое описание</label><input type="text" id="k_d"></div><div class="fld"><label class="f">Текст материала</label><textarea id="k_x"></textarea></div><div class="fld"><label class="f">Ключевые слова через запятую</label><input type="text" id="k_k" placeholder="отпуск, заявление, согласование, HR"></div><div id="k_err"></div>`,'<button class="btn sec" data-act="close">Отмена</button><button class="btn" data-act="savekb">Сохранить материал</button>')},
+ savekb:()=>{if(!val('k_t')||!val('k_c')||!val('k_x')){$('#k_err').innerHTML='<div class="err">Заполните название, категорию и текст.</div>';return}
+  const t=val('k_x');const d=new Date();db.kb.push({id:uid(),title:val('k_t'),cat:val('k_c'),date:d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),desc:val('k_d'),text:t,kw:val('k_k'),ans:t.length>420?t.slice(0,420)+'…':t,src:val('k_t')});save();close();toast('Материал добавлен в базу знаний.');render()},
+ newprog:()=>{modal('Новая программа',`<div class="fld"><label class="f">Название программы</label><input type="text" id="n_n"></div><div class="fld"><label class="f">Продолжительность (раб. дней)</label><input type="text" id="n_d" value="10"></div><div class="fld"><label class="f">Описание</label><textarea id="n_x"></textarea></div>`,'<button class="btn sec" data-act="close">Отмена</button><button class="btn" data-act="saveneww">Создать</button>')},
+ saveneww:()=>{if(!val('n_n'))return;db.programs.push({id:uid(),name:val('n_n'),dur:val('n_d')||10,desc:val('n_x'),status:'Черновик',days:[],n:0});save();close();toast('Программа создана (черновик)');render()},
+ editprog:d=>{ui.pe=JSON.parse(JSON.stringify(db.programs.find(p=>p.id===d.id)));drawPE()},
+ pedit:()=>{},
+ peadd:d=>{syncPE();ui.pe.days[+d.d].tasks.push({id:uid(),title:'Новое задание',type:'material',min:10,content:gen('Новое задание')});drawPE()},
+ peday:()=>{syncPE();ui.pe.days.push({title:'Новый этап',desc:'',tasks:[]});drawPE()},
+ pedel:d=>{syncPE();ui.pe.days[+d.d].tasks.splice(+d.t,1);drawPE()},
+ pesave:()=>{syncPE();if(!ui.pe.name)return;const i=db.programs.findIndex(p=>p.id===ui.pe.id);const p=ui.pe;p.days.forEach(d=>d.tasks.forEach(t=>{if(t.content&&t.type==='material'&&/^Материал «/.test(t.content.intro))t.content=gen(t.title)}));db.programs[i]=p;save();close();toast('Изменения сохранены');render()},
+ /* mentor */
+ trainee:d=>{ui.trainee=d.id;ui.tab='trainees';render();scrollTo(0,0)},tback:()=>{ui.trainee=null;render()},
+ answer:d=>{const q=db.questions.find(x=>x.id===d.id),e=E(q.empId);modal('Ответ '+esc(e.name.replace(/^(\S+)\s(\S+)$/,(a,b,c)=>b+' '+c)),`<p class="small mut">Вопрос</p><p style="margin-bottom:14px"><b>${esc(q.text)}</b></p><div class="fld"><textarea id="an" placeholder="Напишите ответ стажёру..."></textarea></div>`,'<button class="btn sec" data-act="close">Отмена</button><button class="btn" data-act="sendans" data-id="'+q.id+'">Отправить ответ</button>')},
+ sendans:d=>{const t=val('an');if(!t)return;const q=db.questions.find(x=>x.id===d.id),e=E(q.empId),m=M(e.mentor);q.status='done';q.answer=t;(db.chats[e.id]=db.chats[e.id]||[]).push({r:'mentor',text:t,author:m.name});e.msgs.push({from:m.name,date:dateL(),text:'Ответ на вопрос «'+q.text+'»: '+t});save();close();toast('Ответ отправлен '+first(e.name).replace(/а$/,'е')+'.');render()},
+ sendcm:d=>{const t=val('cm');if(!t)return;const e=E(d.id),m=M(e.mentor);db.dm=db.dm||{};(db.dm[e.id]=db.dm[e.id]||[]).push({from:'m',text:t,t:dateL()});e.msgs.push({from:m.name,date:dateL(),text:t});save();toast('Комментарий отправлен');render()}
+};
+function drawPE(){const p=ui.pe;modal('Редактирование программы',`<div class="fld"><label class="f">Название программы</label><input type="text" id="pe_n" value="${esc(p.name)}"></div><div class="g2"><div class="fld"><label class="f">Продолжительность</label><input type="text" id="pe_d" value="${esc(p.dur)}"></div><div class="fld"><label class="f">Статус</label><select id="pe_s"><option ${p.status==='Активна'?'selected':''}>Активна</option><option ${p.status!=='Активна'?'selected':''}>Черновик</option></select></div></div><div class="fld"><label class="f">Описание</label><textarea id="pe_x" style="min-height:70px">${esc(p.desc||'')}</textarea></div><h3>Этапы</h3>${p.days.map((d,i)=>`<div class="card" style="background:var(--gx);box-shadow:none;margin:10px 0;padding:14px"><label class="f">День ${i+1}</label><input type="text" data-pd="${i}" value="${esc(d.title)}">${d.tasks.map((t,j)=>`<div class="pe"><input type="text" data-pt="${i}.${j}" value="${esc(t.title)}"><button class="xx" data-act="pedel" data-d="${i}" data-t="${j}" title="Удалить">✕</button></div>`).join('')}<button class="btn sm sec" data-act="peadd" data-d="${i}">+ Добавить задание</button></div>`).join('')||'<p class="mut">Этапов пока нет.</p>'}<button class="btn sm sec" data-act="peday">+ Добавить день</button>`,'<button class="btn sec" data-act="close">Отмена</button><button class="btn" data-act="pesave">Сохранить изменения</button>')}
+function syncPE(){const p=ui.pe;p.name=val('pe_n');p.dur=val('pe_d')||p.dur;p.status=$('#pe_s').value;p.desc=$('#pe_x').value;document.querySelectorAll('[data-pd]').forEach(i=>p.days[+i.dataset.pd].title=i.value);document.querySelectorAll('[data-pt]').forEach(i=>{const [a,b]=i.dataset.pt.split('.');p.days[+a].tasks[+b].title=i.value})}
+
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const f=A[el.dataset.act];if(f){if(el.tagName==='A')e.preventDefault();f(el.dataset,el,e)}});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='loginForm'){const l=$('#lg').value.trim().toLowerCase(),w=$('#pw').value;const a=db.accounts.find(x=>x.login===l&&x.pass===w);if(!a){$('#app').innerHTML=loginView(true);return}db.session={login:a.login,role:a.role,ref:a.ref};ui={...ui,tab:'home',view:null,trainee:null,openDay:null};save();render()}
+ if(e.target.id==='dmForm'){const i=$('#dmIn'),t=i.value;i.value='';sendDM(e.target.dataset.emp,db.session.role==='trainee'?'e':'m',t)}
+ if(e.target.id==='chatForm'){const i=$('#chatIn');const t=i.value;i.value='';ask(t)}});
+document.addEventListener('change',e=>{if(e.target.id==='sp')$('#pw').type=e.target.checked?'text':'password'});
+document.addEventListener('input',e=>{const k=e.target.dataset.in;if(!k)return;ui[k]=e.target.value;const t=$('#tbl');if(!t)return;
+ if(k==='kbq'||k==='kbc')t.innerHTML=kbRows();else if(k==='tq'){const q=ui.tq.toLowerCase(),l=mine().filter(x=>!q||x.name.toLowerCase().includes(q));t.innerHTML=l.length?trRows(l,'Открыть карточку'):'<p class="mut">Ничего не найдено.</p>'}else t.innerHTML=empRows(filterEmps())});
+render();
+</script>
+</body>
+</html>
